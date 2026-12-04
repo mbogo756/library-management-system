@@ -27,6 +27,17 @@ function readingListReducer(state, action) {
       const targetId = action.payload?.id ?? action.payload;
       return state.filter((item) => String(item.id) !== String(targetId));
     }
+    case 'MERGE_LIST': {
+      const incoming = Array.isArray(action.payload) ? action.payload : [];
+      if (incoming.length === 0) return state;
+      const merged = [...state];
+      for (const book of incoming) {
+        if (!book || book.id === undefined || book.id === null) continue;
+        const exists = merged.some((item) => String(item.id) === String(book.id));
+        if (!exists) merged.push(book);
+      }
+      return merged;
+    }
     case 'CLEAR_LIST':
       return [];
     default:
@@ -47,6 +58,7 @@ export function ReadingListProvider({ children }) {
 
   const addBook = (book) => dispatch({ type: 'ADD_BOOK', payload: book });
   const removeBook = (id) => dispatch({ type: 'REMOVE_BOOK', payload: id });
+  const mergeList = (items) => dispatch({ type: 'MERGE_LIST', payload: items });
   const clearList = () => dispatch({ type: 'CLEAR_LIST' });
 
   return (
@@ -57,6 +69,7 @@ export function ReadingListProvider({ children }) {
         dispatch,
         addBook,
         removeBook,
+        mergeList,
         clearList,
       }}
     >
