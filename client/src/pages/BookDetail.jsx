@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useReadingList } from '../hooks/useReadingList';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export default function BookDetail() {
   const { id } = useParams();
+  const { books, addBook, removeBook } = useReadingList();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -43,6 +45,17 @@ export default function BookDetail() {
     return () => controller.abort();
   }, [id]);
 
+  const isSaved = book ? books.some((item) => String(item.id) === String(book.id)) : false;
+
+  function handleToggleList() {
+    if (!book) return;
+    if (isSaved) {
+      removeBook(book.id);
+    } else {
+      addBook(book);
+    }
+  }
+
   return (
     <main className="book-detail-page">
       <div className="book-detail-nav">
@@ -62,6 +75,10 @@ export default function BookDetail() {
           {book.genre?.name && <span className="book-genre">{book.genre.name}</span>}
           <h1>{book.title}</h1>
           <p className="book-author">by {book.author}</p>
+
+          <button type="button" onClick={handleToggleList} className="reading-list-btn">
+            {isSaved ? 'Remove from Reading List' : 'Add to Reading List'}
+          </button>
 
           <dl className="book-meta">
             <div>

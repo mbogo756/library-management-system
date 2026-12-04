@@ -1,6 +1,18 @@
 import { Link } from 'react-router-dom';
+import { useReadingList } from '../hooks/useReadingList';
 
 export default function BookCard({ book }) {
+  const { books, addBook, removeBook } = useReadingList();
+  const isSaved = books.some((item) => String(item.id) === String(book.id));
+
+  function handleToggleList() {
+    if (isSaved) {
+      removeBook(book.id);
+    } else {
+      addBook(book);
+    }
+  }
+
   return (
     <article className="book-card">
       <div className="book-card-header">
@@ -20,6 +32,9 @@ export default function BookCard({ book }) {
         <Link to={`/books/${book.id}`} className="book-details-link">
           View details
         </Link>
+        <button type="button" onClick={handleToggleList} className="reading-list-btn">
+          {isSaved ? 'Remove from List' : 'Add to Reading List'}
+        </button>
       </div>
     </article>
   );
