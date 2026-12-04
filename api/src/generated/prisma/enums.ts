@@ -15,3 +15,23 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const BorrowStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  BORROWED: 'BORROWED',
+  RETURNED: 'RETURNED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type BorrowStatus = (typeof BorrowStatus)[keyof typeof BorrowStatus]
+
+
+export const BookingStatus = {
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]
