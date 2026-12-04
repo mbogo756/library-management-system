@@ -11,6 +11,7 @@ export default function Navbar() {
           Library Catalog
         </Link>
         <Link to="/bookings/new">Book a Space</Link>
+        <Link to="/admin/borrow-requests">Admin</Link>
         <Link to="/login">Login</Link>
         <Link to="/register">Register</Link>
         <span className="reading-list-badge" aria-live="polite">
